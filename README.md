@@ -15,7 +15,6 @@ A high-performance, privacy-preserving transaction relayer for [ShadowPay](https
   - Validate proof structure (without revealing user identity)
   - Submit transactions to blockchain via RPC
   - Handle gas estimation and fee management
-  - Support multiple EVM chains (Ethereum, Polygon, Base, etc.)
 
 - **Privacy Guarantees**
   - No user identity storage or logging
