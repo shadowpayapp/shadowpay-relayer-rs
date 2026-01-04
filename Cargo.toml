@@ -1,0 +1,92 @@
+[package]
+name = "shadowpay-relayer"
+version = "0.1.0"
+edition = "2021"
+authors = ["ShadowPay Team"]
+description = "A high-performance privacy-preserving transaction relayer for ShadowPay"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/shadowpay/shadowpay-relayer-rs"
+keywords = ["blockchain", "privacy", "relayer", "ethereum", "zk-proof"]
+categories = ["cryptography", "web-programming", "network-programming"]
+
+[dependencies]
+# Async runtime
+tokio = { version = "1.35", features = ["full"] }
+
+# Web framework
+axum = "0.7"
+tower = "0.4"
+tower-http = { version = "0.5", features = ["cors", "trace"] }
+
+# Blockchain interaction
+alloy = { version = "0.3", features = ["full"] }
+ethers = { version = "2.0", features = ["full"] }
+
+# Cryptography & ZK
+arkworks = { version = "0.4", optional = true }
+halo2 = { version = "0.3", optional = true }
+sha2 = "0.10"
+sha3 = "0.10"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Database
+sqlx = { version = "0.7", features = ["runtime-tokio-native-tls", "postgres", "chrono", "uuid"] }
+
+# Configuration
+config = "0.14"
+dotenvy = "0.15"
+
+# Logging & Observability
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+tracing-opentelemetry = "0.21"
+opentelemetry = "0.21"
+opentelemetry-prometheus = "0.12"
+prometheus = "0.13"
+
+# Error handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Utilities
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1.6", features = ["v4", "serde"] }
+hex = "0.4"
+base64 = { version = "0.21", features = ["engine"] }
+url = "2.5"
+
+# HTTP client
+reqwest = { version = "0.11", features = ["json"] }
+
+# Rate limiting
+governor = "0.6"
+
+# Async utilities
+futures = "0.3"
+tokio-stream = "0.1"
+
+# Randomization
+fastrand = "2.0"
+
+[dev-dependencies]
+tokio-test = "0.4"
+mockall = "0.12"
+criterion = "0.5"
+
+[features]
+default = []
+zk-arkworks = ["arkworks"]
+zk-halo2 = ["halo2"]
+
+[[bin]]
+name = "shadowpay-relayer"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
