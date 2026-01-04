@@ -32,7 +32,7 @@ A high-performance, privacy-preserving transaction relayer for [ShadowPay](https
 
 ### Advanced Features
 
-- **Multi-Chain Support**: Unified API across different EVM chains
+- **Multi-Chain Support**: Unified API
 - **Reliability & Resilience**: Automatic failover, retry logic, health monitoring
 - **Monitoring & Observability**: Prometheus metrics, structured logging, dashboards
 
